@@ -25,7 +25,6 @@ Trabajo de la materia Series Temporales (Maestría, FCEN-UBA). Analiza la evoluc
 | `Indices_aumento.xlsx` | IPC mensual (hoja `IPC`) |
 | `boleto_minimo_2021_2026.xlsx` | Boleto mensual |
 | `*.png` | Gráficos que genera el notebook principal |
-| `lineas-nacionales/`, `lineas-provinciales/`, `lineas-municipales/` | Recorridos de colectivos (shapefile, GeoJSON, KML) |
 
 ## Cómo ejecutarlo
 
