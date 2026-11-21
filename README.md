@@ -4,22 +4,16 @@ Trabajo de la materia Series Temporales (Maestría, FCEN-UBA). Analiza la evoluc
 
 ## Preguntas de análisis
 
-- ¿Cómo evolucionó la cantidad de viajes en el total, por jurisdicción (nacional, provincial, municipal, CABA) y en la línea 60?
+- ¿Cómo evolucionó la cantidad de viajes en el total y por jurisdicción (nacional, provincial, municipal, CABA)?
 - ¿Qué parte de esa evolución es tendencia, cuál es estacionalidad y cuál es residuo?
-- ¿La variación del IPC ayuda a predecir la variación de los viajes, o al revés? (test de causalidad de Granger)
+- ¿La variación del IPC y del precio del boleto mínimo ayuda a predecir la variación de los viajes?
 
 ## Metodología
 
 - **Período:** desde enero de 2022 hasta el último mes completo con datos. 2021 se excluye por ser un año atípico (pandemia), pero se usa como base para calcular las variaciones de 2022.
-- **Series mensuales:** suma de transacciones diarias por mes, con variación mensual e interanual en %, unidas al IPC del mes.
-- **Descomposición:** STL robusta con período 12.
+- **Series mensuales:** transacciones SUBE diarias por mes, Índice IPC y boleto mínimo, con variación mensual e interanual.
+- **Descomposición:** STL.
 - **Causalidad:** test de Granger entre la variación mensual del IPC y la de las transacciones. Antes del test, a las transacciones se les quita la estacionalidad y se verifica estacionariedad con el test ADF (si no la hay, se diferencia la serie). El número de rezagos se orienta con un VAR (AIC).
-
-Problemas metodológicos que se tienen en cuenta:
-
-1. El IPC crece siempre, lo que puede generar correlaciones espurias. Aquí funciona como aproximación al salario real.
-2. Tanto las transacciones como el IPC tienen estacionalidad.
-3. Los viajes son un flujo (un mes más largo tiene más viajes), mientras que el IPC es un precio.
 
 ## Estructura del repositorio
 
@@ -29,10 +23,9 @@ Problemas metodológicos que se tienen en cuenta:
 | `TimeSeries_causality.ipynb` | Ejemplo de CausalImpact sobre datos simulados |
 | `Transacciones diarias/` | Transacciones SUBE diarias por línea, un CSV por año (2020–2026) |
 | `Indices_aumento.xlsx` | IPC mensual (hoja `IPC`) |
+| `boleto_minimo_2021_2026.xlsx` | Boleto mensual |
 | `*.png` | Gráficos que genera el notebook principal |
 | `lineas-nacionales/`, `lineas-provinciales/`, `lineas-municipales/` | Recorridos de colectivos (shapefile, GeoJSON, KML) |
-| `hexagonos 2019 (Q y grilla)/`, `hexagonos 2025 Q y grilla/` | Demanda por hexágono H3, por hora y modo (solo locales, no se suben al repo) |
-| `proyecto_gis/`, `demanda_transporte.qgz` | Capas y proyecto QGIS enfocados en la línea 60 (solo locales, no se suben al repo) |
 
 ## Cómo ejecutarlo
 
