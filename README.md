@@ -6,6 +6,7 @@ Trabajo de la materia Series Temporales (Maestría, FCEN-UBA). Usa las transacci
 
 - **H1 – Desdoblamiento tarifario.** Desde marzo 2025, las líneas de CABA, de la Provincia (PBA) y las nacionales tienen boletos distintos, con la misma macroeconomía para todas. ¿Cuál es la elasticidad precio de la demanda? ¿Los usuarios se pasan a las líneas más baratas?
 - **H2 – Aumentos puntuales.** ¿Cuánto caen los viajes después de un aumento concreto (6/2/2024, 12/8/2024 y los aumentos por grupo de 2025–2026)? Se analiza con modelos de intervención y CausalImpact sobre datos diarios.
+- **Línea de base – IPC y boleto mínimo (mensual).** ¿La variación del IPC y del boleto mínimo ayuda a predecir la variación de los viajes? Se analiza con STL, Granger, rezagos distribuidos y variaciones interanuales con boleto real, en `notebooks/archivo/analisis_transporte_ST.ipynb`.
 
 ## Cómo se divide el AMBA
 
@@ -25,9 +26,10 @@ Sólo se usan colectivos del AMBA. El interior, los trenes, el subte y las lanch
 | `notebooks/05_h1_desdoblamiento_panel.ipynb` | H1: panel **semanal** de líneas con efectos fijos, event study, heterogeneidad por cordón, robustez |
 | `notebooks/06_h2_intervenciones.ipynb` | H2: aumentos puntuales con datos **diarios** (CausalImpact e intervención SARIMAX), placebos, robustez semanal |
 | `notebooks/07_comparacion_resultados.ipynb` | Comparación de elasticidades, descomposición propia/cruzada, Granger original como línea de base, conclusiones |
-| `notebooks/archivo/` | Notebook original (Granger con IPC) y el ejemplo de CausalImpact con datos simulados, sin cambios |
+| `notebooks/archivo/` | Notebook mensual de IPC y boleto mínimo (STL, Granger, rezagos distribuidos, boleto real) y el ejemplo de CausalImpact con datos simulados |
 | `src/` | Funciones que usan los notebooks: `carga`, `lineas`, `calendario`, `series`, `modelos` |
-| `data/raw/` | Datos originales: transacciones SUBE, IPC (Excel original e INDEC por región), tabla de boletos original, recorridos y polígonos de partidos |
+| `data/raw/` | Datos originales: transacciones SUBE, IPC (Excel original e INDEC por región), tablas de boleto mínimo (`boleto_minimo_2022_2026.xlsx` y `boleto_minimo_2021_2026.xlsx`) y polígonos de partidos |
+| `data/raw/geo/lineas-*/` | Recorridos de colectivos (shapefile, GeoJSON, KML). **No se versionan**: cada una los tiene que copiar a mano para correr el notebook 02 |
 | `data/referencias/` | Tablas revisadas a mano: `tarifas_amba.csv`, `partidos_cordon.csv`, `eventos.csv`, `lineas_clasificacion.csv` |
 | `data/processed/` | Parquets intermedios que generan los notebooks 01–03 (no se versionan) |
 | `figuras/`, `resultados/` | Gráficos y tablas de resultados |
