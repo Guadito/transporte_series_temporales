@@ -156,3 +156,9 @@ webencodings==0.5.1
 websocket-client==1.8.0
 widgetsnbextension==4.0.15
 xgboost==3.0.5
+xlrd==2.0.2
+geopandas==1.2.0
+pyarrow==26.0.1
+linearmodels==7.1
+shapely==2.2.0
+pyogrio==0.13.0

@@ -1,0 +1,88 @@
+fecha_vigencia,grupo_tarifario,boleto_minimo,estado,fuente
+2022-01-01,CABA,18.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2022-08-01,CABA,25.2,verificado,Res. 469/2022 Sec. Transporte (vigencia agosto 2022)
+2023-01-01,CABA,35.0,verificado,Res. 952/2022 Sec. Transporte
+2023-03-01,CABA,37.1,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-04-01,CABA,39.55,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-05-01,CABA,42.63,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-06-01,CABA,46.35,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-07-01,CABA,50.06,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-08-01,CABA,52.96,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2024-01-15,CABA,76.92,verificado,Boletín Oficial: vigencia 0 h del 15/1/2024 (chequeado.com)
+2024-02-06,CABA,270.0,verificado,Aumento a $270 (6/2/2024); para PBA confirmar si fue el mismo día
+2024-08-12,CABA,371.13,verificado,"Res. 25/2024 Sec. Transporte, vigencia 12/8/2024"
+2025-03-01,CABA,408.24,aceptado,"CABA $408,24: marzo 2025 según la mayoría de las notas; una fuente dice 21/2/2025"
+2025-04-01,CABA,426.21,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-05-01,CABA,451.98,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-06-01,CABA,472.27,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-07-01,CABA,489.03,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-08-01,CABA,506.39,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-09-01,CABA,526.13,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-10-01,CABA,546.54,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-11-01,CABA,568.91,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-12-01,CABA,593.27,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-01-01,CABA,620.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-02-17,CABA,650.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-03-16,CABA,681.85,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-04-01,CABA,715.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-05-01,CABA,753.74,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-06-01,CABA,788.28,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-07-01,CABA,820.99,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-08-01,CABA,853.01,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-09-01,CABA,887.87,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-10-01,CABA,920.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-11-01,CABA,956.69,verificado,"CABA oficializó $956,69 desde 1/11/2026 (Colectibondi)"
+2022-01-01,NACIONAL,18.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2022-08-01,NACIONAL,25.2,verificado,Res. 469/2022 Sec. Transporte (vigencia agosto 2022)
+2023-01-01,NACIONAL,35.0,verificado,Res. 952/2022 Sec. Transporte
+2023-03-01,NACIONAL,37.1,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-04-01,NACIONAL,39.55,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-05-01,NACIONAL,42.63,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-06-01,NACIONAL,46.35,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-07-01,NACIONAL,50.06,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-08-01,NACIONAL,52.96,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2024-01-15,NACIONAL,76.92,verificado,Boletín Oficial: vigencia 0 h del 15/1/2024 (chequeado.com)
+2024-02-06,NACIONAL,270.0,verificado,Aumento a $270 (6/2/2024); para PBA confirmar si fue el mismo día
+2024-08-12,NACIONAL,371.13,verificado,"Res. 25/2024 Sec. Transporte, vigencia 12/8/2024"
+2025-05-23,NACIONAL,397.11,verificado,"Res. 28/2025 Sec. Transporte, 1er tramo"
+2025-06-18,NACIONAL,424.91,verificado,"Res. 28/2025, 2do tramo (chequeado.com)"
+2025-07-16,NACIONAL,451.01,verificado,"Res. 28/2025, 3er tramo (Infobae 16/7/2025)"
+2025-11-17,NACIONAL,495.0,verificado,"Aumento 17/11/2025, +9,7% (Infobae; Canal 26 informa $495,75)"
+2026-02-17,NACIONAL,650.0,aceptado,+31% feb 2026 (accion.coop 18/2/2026); confirmar día
+2026-03-16,NACIONAL,700.0,verificado,"Res. 11/2026, vigencia 16/3/2026 (Infobae, La Nación)"
+2026-05-15,NACIONAL,714.0,aceptado,"Res. 27/2026, 1er tramo (+2%), mediados de mayo 2026 (El Cronista)"
+2026-06-15,NACIONAL,728.28,verificado,"Res. 27/2026, 2do tramo, 15/6/2026"
+2026-07-15,NACIONAL,742.81,verificado,"Res. 27/2026, 3er tramo, 15/7/2026; sin cambios en nov-2026 (Infobae 29/10/2026)"
+2022-01-01,PBA,18.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2022-08-01,PBA,25.2,verificado,Res. 469/2022 Sec. Transporte (vigencia agosto 2022)
+2023-01-01,PBA,35.0,verificado,Res. 952/2022 Sec. Transporte
+2023-03-01,PBA,37.1,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-04-01,PBA,39.55,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-05-01,PBA,42.63,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-06-01,PBA,46.35,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-07-01,PBA,50.06,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2023-08-01,PBA,52.96,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2024-01-15,PBA,76.92,verificado,Boletín Oficial: vigencia 0 h del 15/1/2024 (chequeado.com)
+2024-02-06,PBA,270.0,aceptado,Aumento a $270 (6/2/2024); para PBA confirmar si fue el mismo día
+2024-08-12,PBA,371.13,aceptado,"PBA autorizó +37,5% en agosto 2024; fecha exacta sin confirmar"
+2025-03-01,PBA,408.24,aceptado,"PBA +10% marzo 2025 ($408,23-408,24); hubo versiones contradictorias"
+2025-04-01,PBA,425.57,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-05-01,PBA,450.68,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-06-01,PBA,472.66,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-07-01,PBA,489.61,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-08-01,PBA,507.1,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-09-01,PBA,526.88,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-10-01,PBA,550.3,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-11-01,PBA,573.09,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2025-12-01,PBA,658.44,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-01-01,PBA,685.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-02-17,PBA,720.0,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-03-16,PBA,832.57,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-04-01,PBA,871.3,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-05-01,PBA,968.57,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-06-01,PBA,1015.61,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-07-01,PBA,1063.34,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-08-01,PBA,1111.19,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-09-01,PBA,1158.97,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-10-01,PBA,1215.09,excel_sin_verificar,boleto_minimo_2022_2026.xlsx
+2026-11-01,PBA,1276.06,verificado,"PBA mínimo ~$1.276 desde 1/11/2026 (Colectibondi, MDZ)"

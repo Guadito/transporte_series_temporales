@@ -1,0 +1,17 @@
+fecha,tipo,descripcion,confirmado
+2021-09-12,elecciones,PASO 2021,si
+2021-11-14,elecciones,Elecciones legislativas 2021,si
+2022-09-02,feriado_extraordinario,Feriado decretado tras el atentado a CFK,si
+2022-12-18,evento,Final del Mundial de fútbol,si
+2023-07-07,a_confirmar,Caída de ~90% detectada automáticamente,no
+2023-08-13,elecciones,PASO 2023,si
+2023-10-22,elecciones,Elecciones generales 2023,si
+2023-11-19,elecciones,Balotaje presidencial 2023,si
+2024-01-24,paro,Paro general CGT (colectivos con servicio parcial),si
+2024-04-11,paro,Paro de la UTA,si
+2024-05-09,paro,Paro general CGT con adhesión de la UTA,si
+2025-04-10,paro,Paro general CGT (la UTA no adhirió; caída parcial),si
+2025-05-06,paro,Paro de la UTA,si
+2025-09-07,elecciones,Elecciones legislativas de la Provincia de Buenos Aires,si
+2025-10-26,elecciones,Elecciones legislativas nacionales 2025,si
+2026-02-19,a_confirmar,Caída de ~90% detectada automáticamente,no

@@ -1,54 +1,61 @@
-# Demanda de transporte público e inflación en el AMBA
+# Tarifas y demanda de colectivos en el AMBA
 
-Trabajo de la materia Series Temporales (Maestría, FCEN-UBA). Analiza la evolución de las transacciones SUBE en colectivos del AMBA entre 2022 y 2026, y su relación con la inflación medida por el IPC.
+Trabajo de la materia Series Temporales (Maestría, FCEN-UBA). Usa las transacciones SUBE diarias de los colectivos del AMBA (2022–2026) para estudiar cómo responde la demanda a los aumentos de boleto, separando el efecto de la tarifa del contexto económico.
 
-## Preguntas de análisis
+## Preguntas
 
-- ¿Cómo evolucionó la cantidad de viajes en el total, por jurisdicción (nacional, provincial, municipal, CABA) y en la línea 60?
-- ¿Qué parte de esa evolución es tendencia, cuál es estacionalidad y cuál es residuo?
-- ¿La variación del IPC ayuda a predecir la variación de los viajes, o al revés? (test de causalidad de Granger)
+- **H1 – Desdoblamiento tarifario.** Desde marzo 2025, las líneas de CABA, de la Provincia (PBA) y las nacionales tienen boletos distintos, con la misma macroeconomía para todas. ¿Cuál es la elasticidad precio de la demanda? ¿Los usuarios se pasan a las líneas más baratas?
+- **H2 – Aumentos puntuales.** ¿Cuánto caen los viajes después de un aumento concreto (6/2/2024, 12/8/2024 y los aumentos por grupo de 2025–2026)? Se analiza con modelos de intervención y CausalImpact sobre datos diarios.
 
-## Metodología
+## Cómo se divide el AMBA
 
-- **Período:** desde enero de 2022 hasta el último mes completo con datos. 2021 se excluye por ser un año atípico (pandemia), pero se usa como base para calcular las variaciones de 2022.
-- **Series mensuales:** suma de transacciones diarias por mes, con variación mensual e interanual en %, unidas al IPC del mes.
-- **Descomposición:** STL robusta con período 12.
-- **Causalidad:** test de Granger entre la variación mensual del IPC y la de las transacciones. Antes del test, a las transacciones se les quita la estacionalidad y se verifica estacionariedad con el test ADF (si no la hay, se diferencia la serie). El número de rezagos se orienta con un VAR (AIC).
+Sólo se usan colectivos del AMBA. El interior, los trenes, el subte y las lanchas tienen tarifas propias y quedan afuera. Cada línea tiene dos etiquetas fijas en el tiempo:
 
-Problemas metodológicos que se tienen en cuenta:
+- **Grupo tarifario:** `CABA` (las 31 líneas transferidas a la Ciudad en enero 2025), `NACIONAL` (las que cruzan CABA–PBA) y `PBA` (provinciales y municipales).
+- **Cordón:** `CABA`, `1`, `2` o `3`. Las municipales se asignan por su partido; las nacionales y provinciales, por el cordón donde está la mayor parte de su recorrido fuera de CABA.
 
-1. El IPC crece siempre, lo que puede generar correlaciones espurias. Aquí funciona como aproximación al salario real.
-2. Tanto las transacciones como el IPC tienen estacionalidad.
-3. Los viajes son un flujo (un mes más largo tiene más viajes), mientras que el IPC es un precio.
-
-## Estructura del repositorio
+## Estructura
 
 | Ruta | Contenido |
 |---|---|
-| `analisis_transporte_ST.ipynb` | Notebook principal: carga, agregación mensual, gráficos, STL y Granger |
-| `TimeSeries_causality.ipynb` | Ejemplo de CausalImpact sobre datos simulados |
-| `Transacciones diarias/` | Transacciones SUBE diarias por línea, un CSV por año (2020–2026) |
-| `Indices_aumento.xlsx` | IPC mensual (hoja `IPC`) |
-| `*.png` | Gráficos que genera el notebook principal |
-| `lineas-nacionales/`, `lineas-provinciales/`, `lineas-municipales/` | Recorridos de colectivos (shapefile, GeoJSON, KML) |
-| `hexagonos 2019 (Q y grilla)/`, `hexagonos 2025 Q y grilla/` | Demanda por hexágono H3, por hora y modo (solo locales, no se suben al repo) |
-| `proyecto_gis/`, `demanda_transporte.qgz` | Capas y proyecto QGIS enfocados en la línea 60 (solo locales, no se suben al repo) |
+| `notebooks/01_preprocesamiento.ipynb` | Filtra colectivos AMBA, ID de línea estable, calendario, días atípicos (paros, elecciones) |
+| `notebooks/02_clasificacion_lineas.ipynb` | Grupo tarifario y cordón de cada línea; series diarias y mensuales por grupo × cordón |
+| `notebooks/03_tarifas_y_macro.ipynb` | Boleto por grupo (diario y mensual), tarifa real con IPC GBA, eventos de aumento |
+| `notebooks/04_exploratorio.ipynb` | Series semanales y mensuales por grupo y cordón, viajes relativos desestacionalizados, STL |
+| `notebooks/05_h1_desdoblamiento_panel.ipynb` | H1: panel **semanal** de líneas con efectos fijos, event study, heterogeneidad por cordón, robustez |
+| `notebooks/06_h2_intervenciones.ipynb` | H2: aumentos puntuales con datos **diarios** (CausalImpact e intervención SARIMAX), placebos, robustez semanal |
+| `notebooks/07_comparacion_resultados.ipynb` | Comparación de elasticidades, descomposición propia/cruzada, Granger original como línea de base, conclusiones |
+| `notebooks/archivo/` | Notebook original (Granger con IPC) y el ejemplo de CausalImpact con datos simulados, sin cambios |
+| `src/` | Funciones que usan los notebooks: `carga`, `lineas`, `calendario`, `series`, `modelos` |
+| `data/raw/` | Datos originales: transacciones SUBE, IPC (Excel original e INDEC por región), tabla de boletos original, recorridos y polígonos de partidos |
+| `data/referencias/` | Tablas revisadas a mano: `tarifas_amba.csv`, `partidos_cordon.csv`, `eventos.csv`, `lineas_clasificacion.csv` |
+| `data/processed/` | Parquets intermedios que generan los notebooks 01–03 (no se versionan) |
+| `figuras/`, `resultados/` | Gráficos y tablas de resultados |
 
 ## Cómo ejecutarlo
 
 Requiere Python 3.13.
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-jupyter lab
 ```
 
-El mismo entorno sirve para los dos notebooks. Incluye `tfcausalimpact`, que instala TensorFlow, por lo que la instalación es pesada.
+La instalación es pesada porque `tfcausalimpact` trae TensorFlow.
 
-Abrir `analisis_transporte_ST.ipynb` y ejecutar las celdas en orden. Para correrlo completo desde la terminal:
+Los notebooks se ejecutan en orden, porque cada uno lee lo que guardó el anterior en `data/processed/`:
 
 ```bash
-jupyter nbconvert --to notebook --execute analisis_transporte_ST.ipynb --output analisis_transporte_ST.ipynb
+cd notebooks
+for nb in 0*.ipynb; do jupyter nbconvert --to notebook --execute --inplace "$nb"; done
 ```
+
+## Datos a validar
+
+- **`data/referencias/tarifas_amba.csv`:** cada fila tiene un `estado`.
+  - `verificado`: confirmado con resoluciones o prensa;
+  - `fecha_a_confirmar`: el valor es correcto pero falta la fecha exacta;
+  - `excel_sin_verificar`: viene de la tabla original sin chequear. Son la mayoría de los ajustes mensuales de CABA y PBA en 2025–2026.
+- **`data/referencias/eventos.csv`:** días atípicos. Los marcados `a_confirmar` no están identificados.
+- **`data/referencias/partidos_cordon.csv`:** criterio de cordones. La Matanza va entera al 1° cordón y La Plata al 3°.
