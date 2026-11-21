@@ -6,3 +6,9 @@ __pycache__/
 
 # Temporales de Excel
 ~$*
+
+# Datos y proyecto GIS (pesados, solo locales)
+hexagonos 2019 (Q y grilla)/
+hexagonos 2025 Q y grilla/
+proyecto_gis/
+*.qgz
