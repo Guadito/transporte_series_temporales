@@ -30,7 +30,7 @@ Problemas metodológicos que se tienen en cuenta:
 | `Transacciones diarias/` | Transacciones SUBE diarias por línea, un CSV por año (2020–2026) |
 | `Indices_aumento.xlsx` | IPC mensual (hoja `IPC`) |
 | `*.png` | Gráficos que genera el notebook principal |
-| `lineas-nacionales/`, `lineas-provinciales/`, `lineas-municipales/` | Recorridos de colectivos (shapefile, GeoJSON, KML) |
+| `lineas-nacionales/`, `lineas-provinciales/`, `lineas-municipales/` | Recorridos de colectivos (shapefile, GeoJSON, KML) (solo locales, no se suben al repo) |
 | `hexagonos 2019 (Q y grilla)/`, `hexagonos 2025 Q y grilla/` | Demanda por hexágono H3, por hora y modo (solo locales, no se suben al repo) |
 | `proyecto_gis/`, `demanda_transporte.qgz` | Capas y proyecto QGIS enfocados en la línea 60 (solo locales, no se suben al repo) |
 
