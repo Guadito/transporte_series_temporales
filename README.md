@@ -4,8 +4,11 @@ Trabajo de la materia Series Temporales (Maestría, FCEN-UBA). Usa las transacci
 
 ## Preguntas
 
-- **H1 – Desdoblamiento tarifario.** Desde marzo 2025, las líneas de CABA, de la Provincia (PBA) y las nacionales tienen boletos distintos, con la misma macroeconomía para todas. ¿Cuál es la elasticidad precio de la demanda? ¿Los usuarios se pasan a las líneas más baratas?
-- **H2 – Aumentos puntuales.** ¿Cuánto caen los viajes después de un aumento concreto (6/2/2024, 12/8/2024 y los aumentos por grupo de 2025–2026)? Se analiza con modelos de intervención y CausalImpact sobre datos diarios.
+- **H2 – Aumentos puntuales.** ¿Cuánto caen los viajes después de un aumento concreto? Se analiza con modelos de intervención (SARIMAX) y CausalImpact sobre datos diarios, en dos tipos de eventos:
+  - aumentos comunes de 2024 (15/1, 6/2 y 12/8), con el mismo día del año anterior como contrafáctico;
+  - aumentos por grupo de 2025–2026: desde marzo 2025 (desdoblamiento tarifario), las líneas de CABA, de la Provincia (PBA) y las nacionales tienen boletos distintos, así que el grupo que no sube sirve de control.
+
+  (Se mantiene el nombre H2 de la versión anterior del trabajo, que tenía además un panel de líneas, H1, ya descartado.)
 - **Línea de base – IPC y boleto mínimo (mensual).** ¿La variación del IPC y del boleto mínimo ayuda a predecir la variación de los viajes? Se analiza con STL, Granger, rezagos distribuidos y variaciones interanuales con boleto real, en `notebooks/archivo/analisis_transporte_ST.ipynb`.
 
 ## Cómo se divide el AMBA
@@ -23,9 +26,8 @@ Sólo se usan colectivos del AMBA. El interior, los trenes, el subte y las lanch
 | `notebooks/02_clasificacion_lineas.ipynb` | Grupo tarifario y cordón de cada línea; series diarias y mensuales por grupo × cordón |
 | `notebooks/03_tarifas_y_macro.ipynb` | Boleto por grupo (diario y mensual), tarifa real con IPC GBA, eventos de aumento |
 | `notebooks/04_exploratorio.ipynb` | Series semanales y mensuales por grupo y cordón, viajes relativos desestacionalizados, STL |
-| `notebooks/05_h1_desdoblamiento_panel.ipynb` | H1: panel **semanal** de líneas con efectos fijos, event study, heterogeneidad por cordón, robustez |
 | `notebooks/06_h2_intervenciones.ipynb` | H2: aumentos puntuales con datos **diarios** (CausalImpact e intervención SARIMAX), placebos, robustez semanal |
-| `notebooks/07_comparacion_resultados.ipynb` | Comparación de elasticidades, descomposición propia/cruzada, Granger original como línea de base, conclusiones |
+| `notebooks/07_conclusiones.ipynb` | Resumen de elasticidades de H2, Granger original como línea de base, conclusiones |
 | `notebooks/archivo/` | Notebook mensual de IPC y boleto mínimo (STL, Granger, rezagos distribuidos, boleto real) y el ejemplo de CausalImpact con datos simulados |
 | `src/` | Funciones que usan los notebooks: `carga`, `lineas`, `calendario`, `series`, `modelos` |
 | `data/raw/` | Datos originales: transacciones SUBE, IPC (Excel original e INDEC por región), tablas de boleto mínimo (`boleto_minimo_2022_2026.xlsx` y `boleto_minimo_2021_2026.xlsx`) y polígonos de partidos |

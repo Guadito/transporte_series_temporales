@@ -159,6 +159,5 @@ xgboost==3.0.5
 xlrd==2.0.2
 geopandas==1.2.0
 pyarrow==26.0.1
-linearmodels==7.1
 shapely==2.2.0
 pyogrio==0.13.0

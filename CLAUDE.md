@@ -4,10 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Qué es este repo
 
-Trabajo práctico de Series Temporales (Maestría, FCEN-UBA): efecto de las tarifas de colectivo sobre la demanda en el AMBA, con transacciones SUBE diarias. Hay dos hipótesis:
+Trabajo práctico de Series Temporales (Maestría, FCEN-UBA): efecto de las tarifas de colectivo sobre la demanda en el AMBA, con transacciones SUBE diarias. El trabajo se centra en **H2**: análisis de intervención y CausalImpact sobre aumentos puntuales (comunes de 2024 y por grupo tarifario de 2025–2026).
 
-- **H1:** el desdoblamiento tarifario de 2025–2026 como experimento natural (panel de líneas con efectos fijos de mes);
-- **H2:** análisis de intervención y CausalImpact sobre aumentos puntuales.
+H1 (panel de líneas con efectos fijos sobre el desdoblamiento tarifario) se descartó y se sacó del repo (notebook 05, `resultados/h1_*`, funciones de panel en `src/modelos.py`, `linearmodels`). Está en el historial de git si hace falta. El nombre "H2" se mantiene.
 
 El código, los comentarios y los nombres de variables están en español; mantener esa convención.
 
@@ -39,9 +38,9 @@ Cada notebook lee lo que guardó el anterior en `data/processed/` (en `.gitignor
    - `mensual_linea.parquet` (con `viajes_dh`, el promedio por día hábil sin días atípicos).
 3. `03_tarifas_y_macro`: arma la tarifa diaria y mensual por grupo a partir de `data/referencias/tarifas_amba.csv`, más la tarifa real (IPC GBA del INDEC, `src/carga.leer_ipc_regional`) y los eventos de aumento. Salidas: `tarifas_diarias.parquet`, `tarifas_mensuales.parquet`, `eventos_tarifa.parquet`.
    El 02 también guarda `semanal_linea.parquet` y `semanal_grupo_cordon.parquet` (semanas lunes–domingo), y el 03 guarda `tarifas_semanales.parquet`. Criterio acordado con las autoras: si hay un aumento en la semana, la semana completa toma la tarifa nueva (`boleto` = valor del último día; `boleto_promedio` queda para robustez).
-4. `04`–`07`: exploratorio, H1, H2 y comparación. Escriben tablas en `resultados/` y gráficos en `figuras/`.
-   - **Granularidad:** H1 es **semanal**, con robustez mensual. H2 es **diaria**, con robustez semanal.
-   - **H1:** PanelOLS con efectos fijos de línea + semana + grupo × mes del año. El β es la elasticidad **relativa** (propia − cruzada).
+4. `04_exploratorio`, `06_h2_intervenciones` y `07_conclusiones` (no hay 05). Escriben tablas en `resultados/` y gráficos en `figuras/`.
+   - **Granularidad:** H2 es **diaria**, con robustez semanal.
+   - **Elasticidades:** en los aumentos por grupo es **relativa** (propia − cruzada, tratado frente a control); en los comunes de 2024 es **total**.
    - **H2:** `efecto_causal_impact` fija una semilla. tfcausalimpact es estocástico y, sin semilla, los resultados cambian entre corridas.
 
 ## Detalles que no son obvios
