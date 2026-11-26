@@ -27,7 +27,8 @@ Sólo se usan colectivos del AMBA. El interior, los trenes, el subte y las lanch
 | `notebooks/03_tarifas_y_macro.ipynb` | Boleto por grupo (diario y mensual), tarifa real con IPC GBA, eventos de aumento |
 | `notebooks/04_exploratorio.ipynb` | Series semanales y mensuales por grupo y cordón, viajes relativos desestacionalizados, STL |
 | `notebooks/06_h2_intervenciones.ipynb` | H2: aumentos puntuales con datos **diarios** (CausalImpact e intervención SARIMAX), placebos, robustez semanal |
-| `notebooks/07_conclusiones.ipynb` | Resumen de elasticidades de H2, Granger original como línea de base, conclusiones |
+| `notebooks/06b_h2_rezagos.ipynb` | H2: cuánto tarda el abandono. Caso central 6/2/2024 (estudio de evento semanal, CausalImpact) e intervención escalón + ajuste gradual (Box–Tiao) aplicada a todos los aumentos |
+| `notebooks/07_conclusiones.ipynb` | Resumen de elasticidades de H2, caso central (6/2/2024), Granger original como línea de base, conclusiones |
 | `notebooks/archivo/` | Notebook mensual de IPC y boleto mínimo (STL, Granger, rezagos distribuidos, boleto real) y el ejemplo de CausalImpact con datos simulados |
 | `src/` | Funciones que usan los notebooks: `carga`, `lineas`, `calendario`, `series`, `modelos` |
 | `data/raw/` | Datos originales: transacciones SUBE, IPC (Excel original e INDEC por región), tablas de boleto mínimo (`boleto_minimo_2022_2026.xlsx` y `boleto_minimo_2021_2026.xlsx`) y polígonos de partidos |
