@@ -1,4 +1,4 @@
-=== 6/2/2024 (+251%) · pre: 02/10/2023 – 05/02/2024 · post: 06/02/2024 – 27/03/2024 ===
+=== 6/2/2024 (+251%) · post corto, al 27/3 · pre: 02/10/2023 – 05/02/2024 · post: 06/02/2024 – 27/03/2024 ===
 Posterior Inference {Causal Impact}
                           Average            Cumulative
 Actual                    8.39               243.27
@@ -16,7 +16,25 @@ Posterior prob. of a causal effect: 100.0%
 
 For more details run the command: print(impact.summary('report'))
 
-=== 15/1/2024 (+45%) · pre: 02/10/2023 – 12/01/2024 · post: 15/01/2024 – 05/02/2024 ===
+=== 6/2/2024 (+251%) · post largo, al 31/5 · pre: 02/10/2023 – 05/02/2024 · post: 06/02/2024 – 31/05/2024 ===
+Posterior Inference {Causal Impact}
+                          Average            Cumulative
+Actual                    8.99               566.48
+Prediction (s.d.)         10.19 (0.21)       641.68 (13.29)
+95% CI                    [9.78, 10.6]       [615.87, 667.95]
+
+Absolute effect (s.d.)    -1.19 (0.21)       -75.2 (13.29)
+95% CI                    [-1.61, -0.78]     [-101.47, -49.39]
+
+Relative effect (s.d.)    -11.72% (2.07%)    -11.72% (2.07%)
+95% CI                    [-15.81%, -7.7%]   [-15.81%, -7.7%]
+
+Posterior tail-area probability p: 0.0
+Posterior prob. of a causal effect: 100.0%
+
+For more details run the command: print(impact.summary('report'))
+
+=== 15/1/2024 (+45%) · post al 5/2 · pre: 02/10/2023 – 12/01/2024 · post: 15/01/2024 – 05/02/2024 ===
 Posterior Inference {Causal Impact}
                           Average            Cumulative
 Actual                    7.7                115.51
