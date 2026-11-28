@@ -47,7 +47,7 @@ Cada notebook lee lo que guardó el anterior en `data/processed/` (en `.gitignor
      - Granger solo boleto → viajes;
      - rezagos distribuidos **sin rezago fijo**: una sola tabla con 0 a 6 meses, todos sobre la misma muestra (desde 2022-08), con columnas "sin dummies" / "con dummies" arriba y efecto acumulado, p, R² aj. y AIC abajo.
 
-     Resultado (28/11/2026): sin dummies el efecto acumulado da entre −0,035 y −0,059 (p < 0,001) con cualquier rezago; con dummies de dic-2023 a mar-2024 nunca es significativo (p ≥ 0,31). Con el boleto deflactado la conclusión es la misma, y está anotado como precaución. 
+     Resultado (28/11/2026): sin dummies el efecto acumulado da entre −0,035 y −0,059 (p < 0,001) con cualquier rezago; con dummies de dic-2023 a mar-2024 nunca es significativo (p ≥ 0,36). Errores HAC con 3 meses fijos (parámetro `hac` de `estimar_efectos`, aparte de `rezagos`). Con el boleto deflactado la conclusión es la misma, y está anotado como precaución. 
    - `06b_h2_rezagos` estima **cuánto tarda el abandono**. Caso principal: ene–feb 2024. Usa estudio de evento semanal y una intervención escalón + ajuste gradual (Box–Tiao, vida media por verosimilitud perfilada; funciones en `src/modelos.py`). Resultado: en feb-2024 la caída es inmediata (desde el 6/2, sin componente gradual); en los aumentos por grupo es gradual (impacto ≈ 0, vida media ≈ 35 días, 50% a las ≈ 5–6 semanas, 90% a los ≈ 4 meses, elasticidad relativa de largo plazo ≈ −0,42, ventana jun-25 a nov-26).
    - **Granularidad:** H2 es **diaria**, con robustez semanal.
    - **Elasticidades:** en los aumentos por grupo es **relativa** (propia − cruzada, tratado frente a control); en los comunes de 2024 es **total**.

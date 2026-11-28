@@ -112,11 +112,14 @@ def armar_datos_efecto(viajes, precios, rezagos=3, meses_crisis=MESES_CRISIS):
     return datos
 
 
-def estimar_efectos(datos, modelos, rezagos=3, controlar_crisis=False):
+def estimar_efectos(datos, modelos, rezagos=3, controlar_crisis=False, hac=3):
     """Ajusta un OLS con rezagos distribuidos por cada modelo y arma la tabla comparativa.
 
     `modelos`: {nombre: [precios que entran]}, ej. {"Solo IPC": ["ipc"], ...}.
-    Errores HAC (Newey-West) con `rezagos` rezagos. Para cada precio de cada modelo:
+    `rezagos`: meses de historia del precio que entran al modelo (t, t−1, …, t−rezagos).
+    `hac`: meses de autocorrelación de los errores que corrigen los errores HAC (Newey-West).
+    Va aparte de `rezagos` y fijo, así todos los modelos se comparan con la misma corrección.
+    Para cada precio de cada modelo:
     - efecto acumulado (suma de los β) y su p-valor;
     - efecto por 1 desvío estándar del precio (para comparar precios con variabilidad distinta);
     - p del test de Wald de que todos sus β son 0 ("aporta algo además del resto");
@@ -127,7 +130,7 @@ def estimar_efectos(datos, modelos, rezagos=3, controlar_crisis=False):
     for nombre, variables in modelos.items():
         regresores = sum((terminos(v, rezagos) for v in variables), []) + extra
         m = smf.ols("viajes ~ " + " + ".join(regresores), data=datos).fit(
-            cov_type="HAC", cov_kwds={"maxlags": rezagos})
+            cov_type="HAC", cov_kwds={"maxlags": hac})
         for v in variables:
             suma = m.t_test(" + ".join(terminos(v, rezagos)) + " = 0")
             conjunto = m.wald_test(", ".join(f"{t} = 0" for t in terminos(v, rezagos)), scalar=True)

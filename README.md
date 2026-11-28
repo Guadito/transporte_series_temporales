@@ -4,7 +4,7 @@ Trabajo de la materia Series Temporales (Maestría, FCEN-UBA). Usa las transacci
 
 ## Preguntas
 
-- **Línea de base – IPC y boleto mínimo (mensual).** ¿La variación del boleto mínimo ayuda a predecir la variación de los viajes? En `notebooks/05_linea_base.ipynb`, sobre los datos del pipeline y con la serie agregada del AMBA: STL, Granger y rezagos distribuidos, con y sin los meses de la crisis (dic-2023 a mar-2024). 
+- **Línea de base – transacciones y boleto mínimo mensual.** ¿La variación del boleto mínimo ayuda a predecir la variación de los viajes? En `notebooks/05_linea_base.ipynb`, sobre los datos del pipeline y con la serie agregada del AMBA: STL, Granger y rezagos distribuidos, con y sin los meses de la crisis (dic-2023 a mar-2024). 
 
 - **H2 – Aumentos puntuales.** ¿Cuánto caen los viajes después de un aumento concreto? Se analiza con modelos de intervención (SARIMAX) y CausalImpact sobre datos diarios, en dos tipos de eventos:
   - aumentos comunes de 2024 (15/1, 6/2 y 12/8), con el mismo día del año anterior como contrafáctico;
@@ -29,7 +29,7 @@ Sólo se usan colectivos del AMBA. El interior, los trenes, el subte y las lanch
 | `notebooks/05_linea_base.ipynb` | Línea de base mensual con la serie agregada: STL, Granger (boleto → viajes) y rezagos distribuidos del boleto promedio, con y sin dummies de la crisis |
 | `notebooks/06_h2_intervenciones.ipynb` | H2: aumentos puntuales con datos **diarios** (CausalImpact e intervención SARIMAX), placebos, robustez semanal |
 | `notebooks/06b_h2_rezagos.ipynb` | H2: cuánto tarda el abandono. Caso central 6/2/2024 (estudio de evento semanal, CausalImpact) e intervención escalón + ajuste gradual (Box–Tiao) aplicada a todos los aumentos |
-| `notebooks/07_conclusiones.ipynb` | Resumen de elasticidades de H2, caso central (6/2/2024), Granger original como línea de base, conclusiones |
+| `notebooks/07_conclusiones.ipynb` | Resumen de series agregadas, resumen de elasticidades de H2, caso central (6/2/2024) y conclusiones |
 | `notebooks/archivo/` | Notebook mensual de IPC y boleto mínimo (STL, Granger, rezagos distribuidos, boleto real) y el ejemplo de CausalImpact con datos simulados |
 | `src/` | Funciones que usan los notebooks: `carga`, `lineas`, `calendario`, `series`, `modelos` |
 | `data/raw/` | Datos originales: transacciones SUBE, IPC (Excel original e INDEC por región), tablas de boleto mínimo (`boleto_minimo_2022_2026.xlsx` y `boleto_minimo_2021_2026.xlsx`) y polígonos de partidos |
