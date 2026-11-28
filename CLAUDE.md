@@ -38,7 +38,16 @@ Cada notebook lee lo que guardó el anterior en `data/processed/` (en `.gitignor
    - `mensual_linea.parquet` (con `viajes_dh`, el promedio por día hábil sin días atípicos).
 3. `03_tarifas_y_macro`: arma la tarifa diaria y mensual por grupo a partir de `data/referencias/tarifas_amba.csv`, más la tarifa real (IPC GBA del INDEC, `src/carga.leer_ipc_regional`) y los eventos de aumento. Salidas: `tarifas_diarias.parquet`, `tarifas_mensuales.parquet`, `eventos_tarifa.parquet`.
    El 02 también guarda `semanal_linea.parquet` y `semanal_grupo_cordon.parquet` (semanas lunes–domingo), y el 03 guarda `tarifas_semanales.parquet`. Criterio acordado con las autoras: si hay un aumento en la semana, la semana completa toma la tarifa nueva (`boleto` = valor del último día; `boleto_promedio` queda para robustez).
-4. `04_exploratorio`, `06_h2_intervenciones`, `06b_h2_rezagos` y `07_conclusiones` (no hay 05). Escriben tablas en `resultados/` y gráficos en `figuras/`.
+4. `04_exploratorio`, `05_linea_base`, `06_h2_intervenciones`, `06b_h2_rezagos` y `07_conclusiones`. Escriben tablas en `resultados/` y gráficos en `figuras/`.
+   - `05_linea_base` es la versión, sobre los datos del pipeline, del notebook mensual de `archivo/`. Recorre STL → Granger → rezagos distribuidos con y sin dummies de la crisis, y no tiene la interanual. Decisiones acordadas con Guada:
+     - serie agregada del AMBA, sin abrir por grupo ni por cordón;
+     - viajes = suma de `viajes_dh`;
+     - es una línea base y tiene que ser **simple**: solo dos series, `viajes_dh` y `boleto` en pesos (promedio simple de los 3 grupos de `tarifas_mensuales`). Sin IPC ni boleto real;
+     - variaciones en **% simple** (`pct_change × 100`), con sufijo `_var_mensual` (no usar "ritmo" en el 05);
+     - Granger solo boleto → viajes;
+     - rezagos distribuidos **sin rezago fijo**: una sola tabla con 0 a 6 meses, todos sobre la misma muestra (desde 2022-08), con columnas "sin dummies" / "con dummies" arriba y efecto acumulado, p, R² aj. y AIC abajo.
+
+     Resultado (28/11/2026): sin dummies el efecto acumulado da entre −0,035 y −0,059 (p < 0,001) con cualquier rezago; con dummies de dic-2023 a mar-2024 nunca es significativo (p ≥ 0,31). Con el boleto deflactado la conclusión es la misma, y está anotado como precaución. Tablas: `resultados/linea_base_*.csv`.
    - `06b_h2_rezagos` estima **cuánto tarda el abandono**. Caso principal: ene–feb 2024. Usa estudio de evento semanal y una intervención escalón + ajuste gradual (Box–Tiao, vida media por verosimilitud perfilada; funciones en `src/modelos.py`). Resultado: en feb-2024 la caída es inmediata (desde el 6/2, sin componente gradual); en los aumentos por grupo es gradual (impacto ≈ 0, vida media ≈ 35 días, 50% a las ≈ 5–6 semanas, 90% a los ≈ 4 meses, elasticidad relativa de largo plazo ≈ −0,42, ventana jun-25 a nov-26).
    - **Granularidad:** H2 es **diaria**, con robustez semanal.
    - **Elasticidades:** en los aumentos por grupo es **relativa** (propia − cruzada, tratado frente a control); en los comunes de 2024 es **total**.
