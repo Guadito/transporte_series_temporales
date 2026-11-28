@@ -46,6 +46,109 @@ def rezagos_var(datos, max_lag=4):
 
 
 # ---------------------------------------------------------------------------
+# Línea de base (notebook 05): series mensuales agregadas
+# Vienen del notebook mensual de IPC y boleto (notebooks/archivo/analisis_transporte_ST.ipynb).
+# ---------------------------------------------------------------------------
+
+MESES_CRISIS = pd.date_range("2023-12-01", "2024-03-01", freq="MS")  # devaluación y salto del boleto
+
+
+def descomponer(series, no_robustas=()):
+    """STL (período 12) de cada serie del diccionario {nombre: serie mensual}.
+
+    Por defecto es robusto: los meses extremos pesan poco y su salto va a los residuos.
+    Las series en `no_robustas` se descomponen sin eso, para que un salto que se sostiene
+    en el tiempo (ej. los aumentos de dic-2023 / feb-2024) quede en la tendencia.
+    """
+    from statsmodels.tsa.seasonal import STL
+
+    return {nombre: STL(serie.dropna().sort_index(), period=12, robust=nombre not in no_robustas).fit()
+            for nombre, serie in series.items()}
+
+
+def graficar_stl(resultados, titulo, archivo=None):
+    """Una fila por serie; columnas: original, tendencia, estacionalidad, residuos."""
+    import matplotlib.pyplot as plt
+
+    componentes = ["observed", "trend", "seasonal", "resid"]
+    titulos = ["Serie original", "Tendencia", "Estacionalidad", "Residuos"]
+    n = len(resultados)
+    fig, axes = plt.subplots(nrows=n, ncols=4, figsize=(18, 3.25 * n), sharex="row")
+    for i, (nombre, resultado) in enumerate(resultados.items()):
+        for j, componente in enumerate(componentes):
+            ax = axes[i, j]
+            ax.plot(resultado.observed.index, getattr(resultado, componente))
+            if i == 0:
+                ax.set_title(titulos[j], fontsize=12, fontweight="bold")
+            if j == 0:
+                ax.set_ylabel(nombre, fontsize=10, fontweight="bold")
+            ax.grid(alpha=0.2)
+    fig.suptitle(titulo, fontsize=16, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.96])
+    if archivo is not None:
+        fig.savefig(archivo, dpi=150, bbox_inches="tight")
+    return fig
+
+
+def terminos(var, rezagos=3):
+    """Nombres de las columnas de `var` en t, t−1, …, t−rezagos."""
+    return [f"{var}_l{k}" for k in range(rezagos + 1)]
+
+
+def armar_datos_efecto(viajes, precios, rezagos=3, meses_crisis=MESES_CRISIS):
+    """Datos para los rezagos distribuidos.
+
+    `viajes`: serie mensual de la variable dependiente (ritmo de los viajes sin estacionalidad).
+    `precios`: DataFrame mensual con una columna por precio (ritmo). Los rezagos se toman de
+    las series completas, así el primer mes no pierde su historia. Se descartan los meses en
+    que falta algún dato, así todos los modelos se estiman sobre la misma muestra.
+    Agrega una dummy por cada mes de `meses_crisis` (para el chequeo de robustez).
+    """
+    rez = pd.DataFrame({f"{v}_l{k}": precios[v].shift(k)
+                        for v in precios.columns for k in range(rezagos + 1)})
+    datos = viajes.rename("viajes").to_frame().join(rez).dropna()
+    for fecha in meses_crisis:
+        datos[f"crisis_{fecha:%Y%m}"] = (datos.index == fecha).astype(int)
+    return datos
+
+
+def estimar_efectos(datos, modelos, rezagos=3, controlar_crisis=False, hac=3):
+    """Ajusta un OLS con rezagos distribuidos por cada modelo y arma la tabla comparativa.
+
+    `modelos`: {nombre: [precios que entran]}, ej. {"Solo IPC": ["ipc"], ...}.
+    `rezagos`: meses de historia del precio que entran al modelo (t, t−1, …, t−rezagos).
+    `hac`: meses de autocorrelación de los errores que corrigen los errores HAC (Newey-West).
+    Va aparte de `rezagos` y fijo, así todos los modelos se comparan con la misma corrección.
+    Para cada precio de cada modelo:
+    - efecto acumulado (suma de los β) y su p-valor;
+    - efecto por 1 desvío estándar del precio (para comparar precios con variabilidad distinta);
+    - p del test de Wald de que todos sus β son 0 ("aporta algo además del resto");
+    - R² ajustado y AIC del modelo.
+    """
+    extra = [c for c in datos.columns if c.startswith("crisis_")] if controlar_crisis else []
+    filas = []
+    for nombre, variables in modelos.items():
+        regresores = sum((terminos(v, rezagos) for v in variables), []) + extra
+        m = smf.ols("viajes ~ " + " + ".join(regresores), data=datos).fit(
+            cov_type="HAC", cov_kwds={"maxlags": hac})
+        for v in variables:
+            suma = m.t_test(" + ".join(terminos(v, rezagos)) + " = 0")
+            conjunto = m.wald_test(", ".join(f"{t} = 0" for t in terminos(v, rezagos)), scalar=True)
+            efecto = float(suma.effect[0])
+            filas.append({
+                "modelo": nombre,
+                "precio": v,
+                "efecto acumulado": efecto,
+                "p (efecto acumulado)": float(suma.pvalue),
+                "efecto por 1 desvío": efecto * datos[f"{v}_l0"].std(),
+                "p (aporta algo, Wald)": float(conjunto.pvalue),
+                "R² ajustado": m.rsquared_adj,
+                "AIC": m.aic,
+            })
+    return pd.DataFrame(filas).set_index(["modelo", "precio"])
+
+
+# ---------------------------------------------------------------------------
 # H2: intervenciones con datos diarios
 # ---------------------------------------------------------------------------
 

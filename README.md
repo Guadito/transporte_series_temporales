@@ -4,10 +4,10 @@ Trabajo de la materia Series Temporales (Maestría, FCEN-UBA). Usa las transacci
 
 ## Preguntas
 
+- **Línea de base – transacciones y boleto mínimo mensual.** ¿La variación del boleto mínimo ayuda a predecir la variación de los viajes? En `notebooks/05_linea_base.ipynb`, sobre los datos del pipeline y con la serie agregada del AMBA: STL, Granger y rezagos distribuidos, con y sin los meses de la crisis (dic-2023 a mar-2024).
 - **Aumentos puntuales.** ¿Cuánto caen los viajes después de un aumento concreto? Se analiza con modelos de intervención (SARIMAX) y CausalImpact sobre datos diarios, en dos tipos de eventos:
   - aumentos comunes de 2024 (15/1, 6/2 y 12/8), con el mismo día del año anterior como contrafáctico;
   - aumentos por grupo de 2025–2026: desde marzo 2025 (desdoblamiento tarifario), las líneas de CABA, de la Provincia (PBA) y las nacionales tienen boletos distintos, así que el grupo que no sube sirve de control.
-- **Línea de base – IPC y boleto mínimo (mensual).** ¿La variación del IPC y del boleto mínimo ayuda a predecir la variación de los viajes? Se analiza con STL, Granger, rezagos distribuidos y variaciones interanuales con boleto real, en `notebooks/archivo/analisis_transporte_ST.ipynb`.
 
 ## Cómo se divide el AMBA
 
@@ -24,8 +24,9 @@ Sólo se usan colectivos del AMBA. El interior, los trenes, el subte y las lanch
 | `notebooks/02_clasificacion_lineas.ipynb` | Grupo tarifario y cordón de cada línea; series diarias y mensuales por grupo × cordón |
 | `notebooks/03_tarifas_y_macro.ipynb` | Boleto por grupo (diario y mensual), tarifa real con IPC GBA, eventos de aumento |
 | `notebooks/04_exploratorio.ipynb` | Series semanales y mensuales por grupo y cordón, viajes relativos desestacionalizados, STL |
+| `notebooks/05_linea_base.ipynb` | Línea de base mensual con la serie agregada: STL, Granger (boleto → viajes) y rezagos distribuidos del boleto promedio, con y sin dummies de la crisis |
 | `notebooks/06_intervenciones.ipynb` | Aumentos puntuales con datos **diarios**. A: aumentos comunes de 2024 (ventana corta con SARIMAX y CausalImpact; cuánto tarda el abandono en enero–febrero con estudio de evento, modelo de respuesta inmediata y CausalImpact con post corto y largo; elasticidades; por qué se excluye el 12/8/2024). B: aumentos por grupo de 2025–26 (CausalImpact e intervención SARIMAX, combinado, placebos, robustez semanal) |
-| `notebooks/07_conclusiones.ipynb` | Resumen de elasticidades de H2, caso central (6/2/2024), Granger original como línea de base, conclusiones |
+| `notebooks/07_conclusiones.ipynb` | Resumen de series agregadas, resumen de elasticidades de los aumentos puntuales, caso central (6/2/2024) y conclusiones |
 | `notebooks/archivo/` | Notebook mensual de IPC y boleto mínimo (STL, Granger, rezagos distribuidos, boleto real) y el ejemplo de CausalImpact con datos simulados |
 | `src/` | Funciones que usan los notebooks: `carga`, `lineas`, `calendario`, `series`, `modelos` |
 | `data/raw/` | Datos originales: transacciones SUBE, IPC (Excel original e INDEC por región), tablas de boleto mínimo (`boleto_minimo_2022_2026.xlsx` y `boleto_minimo_2021_2026.xlsx`) y polígonos de partidos |
