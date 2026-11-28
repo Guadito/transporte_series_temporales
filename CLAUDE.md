@@ -38,7 +38,7 @@ Cada notebook lee lo que guardó el anterior en `data/processed/` (en `.gitignor
    - `mensual_linea.parquet` (con `viajes_dh`, el promedio por día hábil sin días atípicos).
 3. `03_tarifas_y_macro`: arma la tarifa diaria y mensual por grupo a partir de `data/referencias/tarifas_amba.csv`, más la tarifa real (IPC GBA del INDEC, `src/carga.leer_ipc_regional`) y los eventos de aumento. Salidas: `tarifas_diarias.parquet`, `tarifas_mensuales.parquet`, `eventos_tarifa.parquet`.
    El 02 también guarda `semanal_linea.parquet` y `semanal_grupo_cordon.parquet` (semanas lunes–domingo), y el 03 guarda `tarifas_semanales.parquet`. Criterio acordado con las autoras: si hay un aumento en la semana, la semana completa toma la tarifa nueva (`boleto` = valor del último día; `boleto_promedio` queda para robustez).
-4. `04_exploratorio`, `05_linea_base`, `06_h2_intervenciones`, `06b_h2_rezagos` y `07_conclusiones`. Escriben tablas en `resultados/` y gráficos en `figuras/`.
+4. `04_exploratorio`, `05_linea_base`, `06_intervenciones` y `07_conclusiones`. Escriben tablas en `resultados/` y gráficos en `figuras/`.
    - `05_linea_base` es la versión, sobre los datos del pipeline, del notebook mensual de `archivo/`. Recorre STL → Granger → rezagos distribuidos con y sin dummies de la crisis, y no tiene la interanual. Decisiones acordadas con Guada:
      - serie agregada del AMBA, sin abrir por grupo ni por cordón;
      - viajes = suma de `viajes_dh`;
@@ -47,11 +47,11 @@ Cada notebook lee lo que guardó el anterior en `data/processed/` (en `.gitignor
      - Granger solo boleto → viajes;
      - rezagos distribuidos **sin rezago fijo**: una sola tabla con 0 a 6 meses, todos sobre la misma muestra (desde 2022-08), con columnas "sin dummies" / "con dummies" arriba y efecto acumulado, p, R² aj. y AIC abajo.
 
-     Resultado (28/11/2026): sin dummies el efecto acumulado da entre −0,035 y −0,059 (p < 0,001) con cualquier rezago; con dummies de dic-2023 a mar-2024 nunca es significativo (p ≥ 0,36). Errores HAC con 3 meses fijos (parámetro `hac` de `estimar_efectos`, aparte de `rezagos`). Con el boleto deflactado la conclusión es la misma, y está anotado como precaución. 
-   - `06b_h2_rezagos` estima **cuánto tarda el abandono**. Caso principal: ene–feb 2024. Usa estudio de evento semanal y una intervención escalón + ajuste gradual (Box–Tiao, vida media por verosimilitud perfilada; funciones en `src/modelos.py`). Resultado: en feb-2024 la caída es inmediata (desde el 6/2, sin componente gradual); en los aumentos por grupo es gradual (impacto ≈ 0, vida media ≈ 35 días, 50% a las ≈ 5–6 semanas, 90% a los ≈ 4 meses, elasticidad relativa de largo plazo ≈ −0,42, ventana jun-25 a nov-26).
-   - **Granularidad:** H2 es **diaria**, con robustez semanal.
+     Resultado (28/11/2026): sin dummies el efecto acumulado da entre −0,035 y −0,059 (p < 0,001) con cualquier rezago; con dummies de dic-2023 a mar-2024 nunca es significativo (p ≥ 0,36). Errores HAC con 3 meses fijos (parámetro `hac` de `estimar_efectos`, aparte de `rezagos`). Con el boleto deflactado la conclusión es la misma, y está anotado como precaución.
+   - `06_intervenciones` (sección A.2) estima **cuánto tarda el abandono** en los aumentos comunes de enero y febrero 2024. Usa estudio de evento semanal, un modelo de respuesta inmediata (escalón con una elasticidad) como referencia y CausalImpact en niveles con el año anterior como covariable (6/2 con post corto al 27/3 y largo al 31/5; 15/1 al 5/2). Resultado: la caída es inmediata (desde el 6/2) y no se profundiza; elasticidad total ≈ −0,10. El 12/8/2024 se excluye porque la base de agosto 2023 no sirve de contrafáctico. El 06b se unió al 06 y se sacaron las celdas de escalón + ajuste gradual y de grupos de esa parte; `rezagos_resumen.csv`, `rezagos_placebo.csv` y `rezagos_distribuidos_grupos.csv` son salidas de esa versión anterior.
+   - **Granularidad:** el análisis de aumentos es **diario**, con robustez semanal.
    - **Elasticidades:** en los aumentos por grupo es **relativa** (propia − cruzada, tratado frente a control); en los comunes de 2024 es **total**.
-   - **H2:** `efecto_causal_impact` fija una semilla. tfcausalimpact es estocástico y, sin semilla, los resultados cambian entre corridas.
+   - **CausalImpact:** `efecto_causal_impact` fija una semilla. tfcausalimpact es estocástico y, sin semilla, los resultados cambian entre corridas.
 
 ## Detalles que no son obvios
 
