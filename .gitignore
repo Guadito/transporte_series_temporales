@@ -5,6 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 figuras/
 *.qgz
+.DS_Store
 
 # Temporales de Excel
 ~$*
