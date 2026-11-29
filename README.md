@@ -27,7 +27,6 @@ Sólo se usan colectivos del AMBA. El interior, los trenes, el subte y las lanch
 | `notebooks/05_linea_base.ipynb` | Línea de base mensual con la serie agregada: STL, Granger (boleto → viajes) y rezagos distribuidos del boleto promedio, con y sin dummies de la crisis |
 | `notebooks/06_intervenciones.ipynb` | Aumentos puntuales con datos **diarios**. A: aumentos comunes de 2024 (ventana corta con SARIMAX y CausalImpact; cuánto tarda el abandono en enero–febrero con estudio de evento, modelo de respuesta inmediata y CausalImpact con post corto y largo; elasticidades; por qué se excluye el 12/8/2024). B: aumentos por grupo de 2025–26 (CausalImpact e intervención SARIMAX, combinado, placebos, robustez semanal) |
 | `notebooks/07_conclusiones.ipynb` | Resumen de series agregadas, resumen de elasticidades de los aumentos puntuales, caso central (6/2/2024) y conclusiones |
-| `notebooks/archivo/` | Notebook mensual de IPC y boleto mínimo (STL, Granger, rezagos distribuidos, boleto real) y el ejemplo de CausalImpact con datos simulados |
 | `src/` | Funciones que usan los notebooks: `carga`, `lineas`, `calendario`, `series`, `modelos` |
 | `data/raw/` | Datos originales: transacciones SUBE, IPC (Excel original e INDEC por región), tablas de boleto mínimo (`boleto_minimo_2022_2026.xlsx` y `boleto_minimo_2021_2026.xlsx`) y polígonos de partidos |
 | `data/raw/geo/lineas-*/` | Recorridos de colectivos (shapefile, GeoJSON, KML). **No se versionan**: cada una los tiene que copiar a mano para correr el notebook 02 |
