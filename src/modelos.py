@@ -458,11 +458,12 @@ def graficar_causal_impact(ci, fechas, fecha, titulo="", unidad="", axes=None):
     return axes
 
 
-def efecto_intervencion(y, fechas_escalon, exog_extra=None, orden=(1, 0, 0)):
+def efecto_intervencion(y, fechas_escalon, exog_extra=None, orden=(1, 0, 0), devolver_modelo=False):
     """Regresión con errores ARMA (SARIMAX) con un escalón en cada fecha.
 
     `y` diaria (puede tener NaN: el filtro de Kalman los saltea). Devuelve un dict por
-    escalón con el coeficiente (log-puntos), IC 95% y p-valor.
+    escalón con el coeficiente (log-puntos), IC 95% y p-valor. Con `devolver_modelo=True`
+    devuelve además el resultado ajustado y la matriz de regresores: `(out, res, exog)`.
     """
     import warnings
 
@@ -481,4 +482,4 @@ def efecto_intervencion(y, fechas_escalon, exog_extra=None, orden=(1, 0, 0)):
         k = f"escalon_{f:%Y-%m-%d}"
         out.append({"fecha": f, "efecto": r.params[k], "ci_inf": ci.loc[k, 0], "ci_sup": ci.loc[k, 1],
                     "p": r.pvalues[k], "n": int(r.nobs)})
-    return out
+    return (out, r, ex) if devolver_modelo else out
