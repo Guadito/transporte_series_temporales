@@ -3,18 +3,11 @@ venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+figuras/
+*.qgz
 
 # Temporales de Excel
 ~$*
-
-# Datos y proyecto GIS (pesados, solo locales)
-hexagonos 2019 (Q y grilla)/
-hexagonos 2025 Q y grilla/
-proyecto_gis/
-*.qgz
-lineas-municipales/
-lineas-nacionales/
-lineas-provinciales/
 
 # Datos derivados (los regeneran los notebooks 01-03)
 data/processed/
